@@ -187,8 +187,8 @@ class Map:
             for col in range(len(self.maps[MAP_NUM][row])):
                 self.TIME += 0.5
 
-                #random.randint(1, 100) == random.randint(1, 100)
-                if self.TIME % 5 == 0:
+                
+                if self.TIME % random.randint(500, 1000) == random.randint(500, 1000):
                     self.CHANGE = not self.CHANGE
 
                 if self.CHANGE:
@@ -245,6 +245,11 @@ class Player:
 
     def PLAYER_CONTROLS(self):
         self.LEFT_RIGHT = 0
+        dx, dy = pygame.mouse.get_rel()
+        self.CURSOR_SWISH = math.radians(math.sqrt(abs(dx)) * 2)
+
+        print(self.CURSOR_SWISH)
+
         key = pygame.key.get_pressed()
 
         if key[pygame.K_a]:
@@ -273,6 +278,11 @@ class Player:
         else:
             if self.MOVEMENT_SPEED < 0:
                 self.MOVEMENT_SPEED += 0.005
+
+        if dx < 0:
+            self.LEFT_RIGHT = -1
+        else:
+            self.LEFT_RIGHT = 1
         
         self.next_x = self.x + self.MOVEMENT_SPEED * math.cos(self.PLAYER_DIRECTION)
         self.next_y = self.y + self.MOVEMENT_SPEED * math.sin(self.PLAYER_DIRECTION)
@@ -284,7 +294,7 @@ class Player:
         else:
             self.MOVEMENT_SPEED *= -0.5
 
-        self.PLAYER_DIRECTION += self.PLAYER_TURN_SPEED * self.LEFT_RIGHT
+        self.PLAYER_DIRECTION += self.CURSOR_SWISH * self.LEFT_RIGHT
 
         self.x, self.y = self.next_x, self.next_y
 
@@ -413,7 +423,7 @@ class Raycaster():
             elif self.DISTANCE_2 == self.DISTANCE:
                 pygame.draw.line(SCREEN, (255, 0, 255), (self.START_X, self.START_Y), (self.FINAL_X_2, self.FINAL_Y_2))
             
-            pygame.draw.line(SCREEN, (int(color*self.COLOR), int(self.RANDOM_PALETTE*self.COLOR), int(color*self.COLOR)), (self.RAY_POSITION, self.MIDPOINT + 8000 * self.NORMALIZED_DISTANCE), (self.RAY_POSITION, self.MIDPOINT - 8000 * self.NORMALIZED_DISTANCE), ((WIDTH * TILE_SIZE)//PROJECTED_RAYS + 2))
+            pygame.draw.line(SCREEN, (int(color*self.COLOR), int(color*self.COLOR), int(self.RANDOM_PALETTE*self.COLOR)), (self.RAY_POSITION, self.MIDPOINT + 8000 * self.NORMALIZED_DISTANCE), (self.RAY_POSITION, self.MIDPOINT - 8000 * self.NORMALIZED_DISTANCE), ((WIDTH * TILE_SIZE)//PROJECTED_RAYS + 2))
            
             self.RAY_POSITION += WIDTH * TILE_SIZE/self.RAY_COUNT
             self.ANGLE += math.radians(RES)
