@@ -8,10 +8,12 @@ HEIGHT = 31
 FOV = RES = MULTIPLAYER = MINIGAME_NUMBER = PROJECTED_RAYS = 0
 
 TILE_SIZE = 64
-MAP_NUM = 1
+MAP_NUM = 3
 
 
 FINISHED = False
+
+
 
 ## DESIGN AND MENU!!!
 def typewrite(text, timing_per_letter, padding):
@@ -106,6 +108,25 @@ class Map:
     def __init__(self):
         self.TIME = 0
         self.CHANGE = False
+        self.default_map = [
+            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],    
+        ]
+
         self.map1 = [
             [1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1],
             [1, 2, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
@@ -142,25 +163,27 @@ class Map:
             [1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
             [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
         ]
+
         self.map3 = [
-            [1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1],
-            [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 2, 2, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-            [2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 2, 2, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1],
-            [1, 0, 0, 0, 0, 2, 0, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],    
+            [1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1],
+            [1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1],
+            [1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+            [1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1],
+            [1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1],
+            [1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1],
+            [1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1],
+            [1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1],
+            [1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1],
+            [1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],    
         ]
         
+
         self.maps = {
             1:self.map1,
             2:self.map2,
@@ -168,6 +191,9 @@ class Map:
         }
         global mapnum
     def wall_at(self,x,y):
+        if y < 0 or x < 0 or y > HEIGHT * TILE_SIZE or x > WIDTH* TILE_SIZE :
+            return False
+
         return self.maps[MAP_NUM][int(y//TILE_SIZE)][int(x//TILE_SIZE)] != 0 
 
     def D_MAP(self):
@@ -181,14 +207,30 @@ class Map:
                     self.COLOR = (255, 20, 20)
 
                 pygame.draw.rect(SCREEN, self.COLOR, (col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE))
+
+
+    def CHECK(self, row, col, next_row, next_col):
+        if self.maps[MAP_NUM][row - 1][col] != 0 and self.maps[MAP_NUM][self.NEXT_ROW][col] != 0:
+            self.maps[MAP_NUM][row][col] = random.randint(0, 1)
+                                    
+        if self.maps[MAP_NUM][row][col - 1] != 0 and self.maps[MAP_NUM][row][self.NEXT_COL] != 0:
+            self.maps[MAP_NUM][row][col] = random.randint(0, 1)
     
-    def EDIT(self, player):
-        for row in range(len(self.maps[MAP_NUM])):
-            for col in range(len(self.maps[MAP_NUM][row])):
-                self.TIME += 0.5
+    def EDIT(self, player, time):
+        self.ROWS_COUNT = len(self.maps[MAP_NUM])
+        self.TIME = time
+        print(time)
+        for row in range(self.ROWS_COUNT):
+
+            self.COL_COUNT = len(self.maps[MAP_NUM][row])
+            #im not an idiot i know the number is constant for ever row and col but u never know the future
+
+            for col in range(self.COL_COUNT):
+                self.NEXT_ROW = (row + 1) % self.ROWS_COUNT
+                self.NEXT_COL = (col + 1) % self.COL_COUNT
 
                 
-                if self.TIME % random.randint(500, 1000) == random.randint(500, 1000):
+                if self.TIME % random.randint(500, 1000) == random.randint(0, 1000):
                     self.CHANGE = not self.CHANGE
 
                 if self.CHANGE:
@@ -196,28 +238,30 @@ class Map:
                         if col < player.x//TILE_SIZE:
                             if math.sin(player.PLAYER_DIRECTION) > 0: ## facing up
                                 if row > player.y//TILE_SIZE:
-                                    self.maps[MAP_NUM][row][col] = random.randint(0, 2)                        
+                                    self.CHECK(row, col, self.NEXT_ROW, self.NEXT_COL)
+                     
                     
                             else:
                                 if row < player.y//TILE_SIZE:
-                                    self.maps[MAP_NUM][row][col] = random.randint(0, 2)  
+                                    self.CHECK(row, col, self.NEXT_ROW, self.NEXT_COL)
+  
 
                     else:
                         if col > player.x//TILE_SIZE:
                             if math.sin(player.PLAYER_DIRECTION) > 0: ## facing up
                                 if row > player.y//TILE_SIZE:
-                                    self.maps[MAP_NUM][row][col] = random.randint(0, 2)                        
+                                    self.CHECK(row, col, self.NEXT_ROW, self.NEXT_COL)
+                           
                     
                             else:
                                 if row < player.y//TILE_SIZE:
-                                    self.maps[MAP_NUM][row][col] = random.randint(0, 2)  
+                                    self.CHECK(row, col, self.NEXT_ROW, self.NEXT_COL)
+    
+    def SWAP(player, time):
+        self.CURRENT_ROW = player.y // TILE_SIZE
+        self.CURRENT_COL = player.x // TILE_SIZE
 
-
-
-
-
-                
-                
+        pass         
 
 map = Map()
 
@@ -243,12 +287,12 @@ class Player:
 
         self.map = map
 
+
+
     def PLAYER_CONTROLS(self):
         self.LEFT_RIGHT = 0
         dx, dy = pygame.mouse.get_rel()
-        self.CURSOR_SWISH = math.radians(math.sqrt(abs(dx)) * 2)
-
-        print(self.CURSOR_SWISH)
+        self.CURSOR_SWISH = math.radians(math.sqrt(abs(dx)))
 
         key = pygame.key.get_pressed()
 
@@ -303,7 +347,7 @@ class Player:
         pygame.draw.rect(SCREEN, (0, 255, 255), (self.x, self.y, self.PLAYER_LENGTH, self.PLAYER_LENGTH))
 
 
-class Raycaster():
+class Raycaster:
     def __init__(self, color, player_id):
         self.proxy = player_id
         self.map = map
@@ -348,7 +392,7 @@ class Raycaster():
             self.Y_STEP = TILE_SIZE
             self.X_STEP = self.Y_STEP/(0.00000001 + abs(self.RANDOM_KID)) ### hahahahaa HOLY IS THAT A GEOMETRY DASH REFERENCE
             
-            for i in range(20):
+            for i in range(10):
                 try:
                     if self.map.wall_at(self.FINAL_X, self.FINAL_Y):
                         break
@@ -384,7 +428,7 @@ class Raycaster():
             self.X_STEP = TILE_SIZE
             self.Y_STEP = self.X_STEP * abs(self.RANDOM_KID) 
 
-            for i in range(20):
+            for i in range(10):
                 try:
                     if self.map.wall_at(self.FINAL_X_2, self.FINAL_Y_2):
                         break
@@ -433,42 +477,66 @@ class Raycaster():
         pygame.draw.line(SCREEN, (255, 255, 255), (self.proxy.x + self.proxy.PLAYER_LENGTH, self.proxy.y + self.proxy.PLAYER_LENGTH), (self.proxy.x + self.proxy.PLAYER_LENGTH - (100 * math.cos(self.proxy.PLAYER_DIRECTION)), self.proxy.y + self.proxy.PLAYER_LENGTH - (100 * math.sin(self.proxy.PLAYER_DIRECTION))))
 
 
+class Entity:
+    def __init__(self):
+        self.x = 208
+        self.y = 270
+
+    def draw(self, player):
+        self.DISTANCE = math.dist((player.x, player.y), (self.x, self.y))
+
+        self.DELTA_X = self.x - player.x
+        self.DELTA_Y = self.y - player.y
+
+        
+        self.REL_ANGLE = (math.atan2(-self.DELTA_Y, -self.DELTA_X) - player.PLAYER_DIRECTION) #
+        self.REL_ANGLE = (self.REL_ANGLE + math.pi) % (2*math.pi) - math.pi # dont ask me
+
+        self.POS_X = ((PROJECTED_RAYS/2) + math.degrees(self.REL_ANGLE)) * ((WIDTH * TILE_SIZE)/(PROJECTED_RAYS))
+        
+        self.LENGTH = 800/self.DISTANCE
+        pygame.draw.rect(SCREEN, (255, 255, 255), (self.POS_X - self.LENGTH/2, HEIGHT * TILE_SIZE/2 - self.LENGTH/2, self.LENGTH, self.LENGTH))
+
+
+
 pygame.init()
-#WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = 20, 10, 90, 0.01, int(90/0.01), False
-WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = Menu(WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER)
+WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = 24, 16, 90, 1, int(90/1), False
+#WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = Menu(WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER)
 SCREEN = pygame.display.set_mode((WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE))
 REFRESH_RATE = pygame.time.Clock()
 
 PLAYER_1 = Player(208, 288, 5, 5, "???")
+Me = Entity()
 
 RC = Raycaster(100, PLAYER_1)
-while True:
+TIME = 0
 
+while True:
+    pygame.mouse.set_visible(False)
+    pygame.event.set_grab(True)
+    
     REFRESH_RATE.tick(30) 
+
+    TIME += 0.5
 
     SCREEN.fill((0, 0, 0))
     pygame.draw.rect(SCREEN, (0, 0, 0), (0, HEIGHT * TILE_SIZE/2, WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE/2))
 
-    #map.D_MAP()
+    map.D_MAP()
     #PLAYER_1.DRAW()
     PLAYER_1.PLAYER_CONTROLS()
     RC.RayRenderer(0.7)
-    map.EDIT(PLAYER_1)
+    map.EDIT(PLAYER_1, TIME)
+    #Me.draw(PLAYER_1)
     #RC.RAY_DRAWER()
 
+    #if TIME % 200 == 0:
+    #    time.sleep(10)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             sys.exit()
 
     pygame.display.update()
-## TO ADD:
-## GAME MANAGER (instead of making player 1 do all the heavy lifting)
-## main game loop
-##figer out how did i work with the minigame number
-## good night
 
-## planning on using 
-## angle = math.atan2(dx/dy)
-## distance = (y1 - y2)/math.sin(angle)
-## imma weigh the benefits first
-# PLANNING ON USING DDA
+
+## still fixing map switching
