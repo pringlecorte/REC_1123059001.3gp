@@ -460,6 +460,13 @@ class Player:
 
         self.x, self.y = self.next_x, self.next_y
 
+        if self.map.wall_at(self.x, self.y):
+            print("1A1-37")
+            
+            self.x, self.y = 700, 500
+
+            # coming soon
+
 
     def DRAW(self):
         pygame.draw.rect(SCREEN, (0, 255, 255), (self.x, self.y, self.PLAYER_LENGTH, self.PLAYER_LENGTH))
@@ -676,7 +683,7 @@ while True:
     
     PLAYER_1.PLAYER_CONTROLS()
     RC.RayRenderer(0.7)
-    #map.EDIT(PLAYER_1, TIME)
+    map.EDIT(PLAYER_1, TIME)
     #map.TELEPORT(PLAYER_1, RC.RENDER_DISTANCE)
     map.SWAP(PLAYER_1, RC.RENDER_DISTANCE)
     PLAYER_1.DRAW()
