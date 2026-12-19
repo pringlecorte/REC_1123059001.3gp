@@ -277,31 +277,36 @@ class Map:
     
         if abs(math.cos(player.PLAYER_DIRECTION)) > abs(math.sin(player.PLAYER_DIRECTION)): #if more sideways
             if -math.cos(player.PLAYER_DIRECTION) > 0: ## if facing right
-                if self.COL_COUNT - self.PLAYER_X <= render_dist:    
+                if self.COL_COUNT - self.PLAYER_X <= render_dist:   
+
                     for row in range(len(self.maps[MAP_NUM])):
-                        self.maps[MAP_NUM][row] = self.maps[MAP_NUM][row][self.PLAYER_X:] + self.maps[MAP_NUM][row][:self.PLAYER_X]
                         player.x = player.x % TILE_SIZE
+                        self.maps[MAP_NUM][row] = self.maps[MAP_NUM][row][self.PLAYER_X:] + self.maps[MAP_NUM][row][:self.PLAYER_X]
+                        
 
             else:
                 if self.PLAYER_X <= render_dist:
                     for row in range(len(self.maps[MAP_NUM])):
-                        self.maps[MAP_NUM][row] = self.maps[MAP_NUM][row][self.PLAYER_X + 1:] + self.maps[MAP_NUM][row][:self.PLAYER_X + 1]
                         player.x = TILE_SIZE * self.COL_COUNT - player.x % TILE_SIZE
+                        self.maps[MAP_NUM][row] = self.maps[MAP_NUM][row][self.PLAYER_X + 1:] + self.maps[MAP_NUM][row][:self.PLAYER_X + 1]
+                        
         else:
             if math.sin(player.PLAYER_DIRECTION) > 0: ## if up
-                if self.PLAYER_Y <= render_dist:    
-                        self.maps[MAP_NUM] = self.maps[MAP_NUM][self.PLAYER_Y + 1:] + self.maps[MAP_NUM][:self.PLAYER_Y + 1]
-                        player.y = TILE_SIZE * self.ROW_COUNT + player.y % TILE_SIZE
-                        print(player.y)
+                if self.PLAYER_Y <= render_dist:  
+                    player.y = TILE_SIZE * (self.ROW_COUNT - 1) + player.y % TILE_SIZE  
+                    self.maps[MAP_NUM] = self.maps[MAP_NUM][self.PLAYER_Y + 1:] + self.maps[MAP_NUM][:self.PLAYER_Y + 1]
+                    
+                        
+                        
 
             else:
                 if self.ROW_COUNT - self.PLAYER_Y <= render_dist:
-                        self.maps[MAP_NUM] = self.maps[MAP_NUM][self.PLAYER_Y:] + self.maps[MAP_NUM][:self.PLAYER_Y]
-                        player.y %= TILE_SIZE
-                        print(player.y)
+                    player.y %= TILE_SIZE
+                    self.maps[MAP_NUM] = self.maps[MAP_NUM][self.PLAYER_Y:] + self.maps[MAP_NUM][:self.PLAYER_Y]
+                        
+                    
 
         ## still working on vertical haha feel free to walk horizontally for now
-    ## VERTICAL VERY BUGGY
 
     def BITWISE(self, col):
         self.OPERATIONS = {
@@ -667,7 +672,7 @@ while True:
     SCREEN.fill((0, 0, 0))
     pygame.draw.rect(SCREEN, (0, 0, 0), (0, HEIGHT * TILE_SIZE/2, WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE/2))
 
-    map.D_MAP()
+    #map.D_MAP()
     
     PLAYER_1.PLAYER_CONTROLS()
     RC.RayRenderer(0.7)
