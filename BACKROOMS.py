@@ -287,8 +287,21 @@ class Map:
                     for row in range(len(self.maps[MAP_NUM])):
                         self.maps[MAP_NUM][row] = self.maps[MAP_NUM][row][self.PLAYER_X + 1:] + self.maps[MAP_NUM][row][:self.PLAYER_X + 1]
                         player.x = TILE_SIZE * self.COL_COUNT - player.x % TILE_SIZE
+        else:
+            if math.sin(player.PLAYER_DIRECTION) > 0: ## if up
+                if self.PLAYER_Y <= render_dist:    
+                        self.maps[MAP_NUM] = self.maps[MAP_NUM][self.PLAYER_Y + 1:] + self.maps[MAP_NUM][:self.PLAYER_Y + 1]
+                        player.y = TILE_SIZE * self.ROW_COUNT + player.y % TILE_SIZE
+                        print(player.y)
+
+            else:
+                if self.ROW_COUNT - self.PLAYER_Y <= render_dist:
+                        self.maps[MAP_NUM] = self.maps[MAP_NUM][self.PLAYER_Y:] + self.maps[MAP_NUM][:self.PLAYER_Y]
+                        player.y %= TILE_SIZE
+                        print(player.y)
 
         ## still working on vertical haha feel free to walk horizontally for now
+    ## VERTICAL VERY BUGGY
 
     def BITWISE(self, col):
         self.OPERATIONS = {
