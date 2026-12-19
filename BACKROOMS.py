@@ -251,7 +251,7 @@ class Map:
 
                     
                             else:
-                                if row <= player.y//TILE_SIZE:
+                                if row < player.y//TILE_SIZE:
                                     self.maps[MAP_NUM][row][col] =(self.maps[MAP_NUM][row][col] & self.MASK[col]) ^ self.MASK[col]
   
 
@@ -266,7 +266,30 @@ class Map:
                             else:
                                 if row < player.y//TILE_SIZE:
                                     self.maps[MAP_NUM][row][col] =(self.maps[MAP_NUM][row][col] & self.MASK[col]) ^ self.MASK[col]
+
+    def SWAP(self, player, render_dist):
+        self.DIMENSIONS()
+        self.ROW_COUNT = len(self.maps[MAP_NUM])
+        self.TIME = time
+        
+        self.PLAYER_X = int(player.x // TILE_SIZE)
+        self.PLAYER_Y = int(player.y // TILE_SIZE)
     
+        if abs(math.cos(player.PLAYER_DIRECTION)) > abs(math.sin(player.PLAYER_DIRECTION)): #if more sideways
+            if -math.cos(player.PLAYER_DIRECTION) > 0: ## if facing right
+                if self.COL_COUNT - self.PLAYER_X <= render_dist:    
+                    for row in range(len(self.maps[MAP_NUM])):
+                        self.maps[MAP_NUM][row] = self.maps[MAP_NUM][row][self.PLAYER_X:] + self.maps[MAP_NUM][row][:self.PLAYER_X]
+                        player.x = player.x % TILE_SIZE
+
+            else:
+                if self.PLAYER_X <= render_dist:
+                    for row in range(len(self.maps[MAP_NUM])):
+                        self.maps[MAP_NUM][row] = self.maps[MAP_NUM][row][self.PLAYER_X + 1:] + self.maps[MAP_NUM][row][:self.PLAYER_X + 1]
+                        player.x = TILE_SIZE * self.COL_COUNT - player.x % TILE_SIZE
+
+        ## still working on vertical haha feel free to walk horizontally for now
+
     def BITWISE(self, col):
         self.OPERATIONS = {
             1:"AND",
@@ -434,7 +457,7 @@ class Raycaster:
 
         self.RENDER_DISTANCE = 8 # TILES
         self.THRESHOLD = self.RENDER_DISTANCE - 1
-        self.RENDER_DISTANCE_PIX = TILE_SIZE * (self.RENDER_DISTANCE - 1)
+        self.RENDER_DISTANCE_PIX = TILE_SIZE * (self.RENDER_DISTANCE)
 
     def RayRenderer(self, color):
         self.ANGLE = math.radians(-FOV//2) 
@@ -601,12 +624,20 @@ class Entity:
 
 
 pygame.init()
-#WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = 20, 10, 90, 1, int(90/1), False
-WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = Menu(WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER)
+LOSSY = True
+
+if LOSSY:
+    pygame.mixer.music.load("/home/prinxx/Downloads/Nicotine Downloads/rusino, Hatsune Miku - Looping the Rooms (feat. HATSUNE MIKU).opus")
+else:
+    pygame.mixer.music.load("/home/prinxx/Downloads/Nicotine Downloads/01. Looping the Rooms (feat. HATSUNE MIKU)_639064328289905867.flac")
+#pygame.mixer.music.play()
+
+WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = 24, 16, 90, 1, int(90/1), False
+#WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER = Menu(WIDTH, HEIGHT, FOV, RES, PROJECTED_RAYS, MULTIPLAYER)
 SCREEN = pygame.display.set_mode((WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE))
 REFRESH_RATE = pygame.time.Clock()
 
-PLAYER_1 = Player(208, 288, 5, 5, "???")
+PLAYER_1 = Player(700, 500, 5, 5, "???")
 Me = Entity()
 
 RC = Raycaster(100, PLAYER_1)
@@ -616,19 +647,22 @@ while True:
     pygame.mouse.set_visible(False)
     pygame.event.set_grab(True)
     
-    REFRESH_RATE.tick(30) 
+    REFRESH_RATE.tick(20) 
 
     TIME += 0.5
 
     SCREEN.fill((0, 0, 0))
     pygame.draw.rect(SCREEN, (0, 0, 0), (0, HEIGHT * TILE_SIZE/2, WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE/2))
 
-    #map.D_MAP()
-    #PLAYER_1.DRAW()
+    map.D_MAP()
+    
     PLAYER_1.PLAYER_CONTROLS()
     RC.RayRenderer(0.7)
-    map.EDIT(PLAYER_1, TIME)
-    map.TELEPORT(PLAYER_1, RC.RENDER_DISTANCE)
+    #map.EDIT(PLAYER_1, TIME)
+    #map.TELEPORT(PLAYER_1, RC.RENDER_DISTANCE)
+    map.SWAP(PLAYER_1, RC.RENDER_DISTANCE)
+    PLAYER_1.DRAW()
+
     #Me.draw(PLAYER_1)
     #RC.RAY_DRAWER()
 
